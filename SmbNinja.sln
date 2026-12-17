@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SmbNinja", "SmbNinja.vcxproj", "{819F626A-D36B-5B3C-AD25-49CF74961646}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|ARM64 = Debug|ARM64
+		Release|x64 = Release|x64
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Debug|x64.ActiveCfg = Debug|x64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Debug|x64.Build.0 = Debug|x64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Debug|ARM64.Build.0 = Debug|ARM64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Release|x64.ActiveCfg = Release|x64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Release|x64.Build.0 = Release|x64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Release|ARM64.ActiveCfg = Release|ARM64
+		{819F626A-D36B-5B3C-AD25-49CF74961646}.Release|ARM64.Build.0 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DC30D7A8-F709-5989-A8DD-C051F91130C7}
+	EndGlobalSection
+EndGlobal

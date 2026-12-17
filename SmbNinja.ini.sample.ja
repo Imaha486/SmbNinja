@@ -1,0 +1,75 @@
+﻿; SmbNinja 設定ファイルの例（UTF-8）
+; 使うときは SmbNinja.ini という名前で SmbNinja.exe と同じフォルダに置いてください。
+; パスワードは plain: の後に書き、SmbNinja.exe /encrypt-passwords で暗号化できます。
+
+[General]
+; ログの保持日数
+LogDays=30
+; 1にすると、コピー・退避した各ファイル名をログファイルに記録（画面には出さない）
+DetailLog=0
+; 実行中だけネットワークアダプタを有効にする（管理者権限が必要。アダプタは画面の［全体設定…］で選ぶのが確実）
+NetworkControl=0
+NetworkAdapter=
+NetworkAdapterName=
+NetworkWait=60
+
+[Mail]
+; 完了報告メール
+Enabled=0
+Server=smtp.example.com
+Port=587
+; None / STARTTLS / SSL
+Security=STARTTLS
+User=backup@example.com
+Password=plain:ここにパスワード
+From=SmbNinja <backup@example.com>
+To=admin@example.com; it@example.com
+; Always=毎回 / Error=エラーのときだけ
+SendOn=Always
+
+[Job:経理NAS]
+Enabled=1
+; 画面での接続先の書き方（UNC=UNC表記 / Split=個別に入力）
+PathStyle=UNC
+; 接続先はUNC表記の1行で書けます
+UNC=\\192.168.1.10\share\経理\2026
+; 個別に書く場合は UNC= の代わりに次の3行（RemotePath 空欄=共有のルート）
+; Server=192.168.1.10
+; Share=share
+; RemotePath=経理\2026
+Port=445
+; 世代バックアップの残す世代数（0=使わない）
+Generations=5
+User=backup
+; ドメインユーザーの場合は User=DOMAIN\user
+Password=plain:ここにパスワード
+; .\ で始めると SmbNinja.exe のあるフォルダから（例: LocalPath=.\backup\経理）
+LocalPath=D:\Backup\経理
+; NAS側で消えたものを _deleted\日時\ へ退避（0=何もしない）
+MoveDeleted=1
+DeletedFolder=_deleted
+; 退避フォルダの保持日数（0=無期限）
+DeletedKeepDays=0
+; 常駐（サービス）時の実行間隔（分）と毎日の実行時刻
+IntervalMinutes=60
+RunAt=
+RequireEncryption=0
+Exclude=Thumbs.db;desktop.ini;.DS_Store;~$*;*.tmp
+; 古いNASで不具合が出る場合だけ上限ダイアレクトを指定（2.0.2 / 2.1 / 3.0 / 3.0.2 / 3.1.1）
+; MaxDialect=2.1
+; 応答待ちのタイムアウト（秒）
+; Timeout=60
+
+[Job:TeraStation]
+Enabled=0
+Server=192.168.1.20
+Share=share
+RemotePath=
+User=admin
+Password=plain:ここにパスワード
+LocalPath=E:\Backup\TeraStation
+MoveDeleted=1
+DeletedFolder=_deleted
+DeletedKeepDays=90
+IntervalMinutes=0
+RunAt=02:00

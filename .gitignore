@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.aps
+x64/
+ARM64/
+Debug/
+Release/
+SmbNinja.ini
+logs/

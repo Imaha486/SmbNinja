@@ -1,0 +1,77 @@
+; SmbNinja settings file sample (UTF-8)
+; To use it, save it as SmbNinja.ini in the same folder as SmbNinja.exe.
+; Write passwords as plain:yourpassword and run SmbNinja.exe /encrypt-passwords to encrypt them.
+; (Japanese version: SmbNinja.ini.sample.ja)
+
+[General]
+; Display language (language\<code>.lng). Empty = match the Windows display language
+Language=en
+; Days to keep log files
+LogDays=30
+; 1 = record each copied/moved file name in the log file (not shown on screen)
+DetailLog=0
+; Enable the network adapter only while running (administrator rights required;
+; choosing the adapter in the Settings... window is easiest)
+NetworkControl=0
+NetworkAdapter=
+NetworkAdapterName=
+NetworkWait=60
+
+[Mail]
+; Report e-mail
+Enabled=0
+Server=smtp.example.com
+Port=587
+; None / STARTTLS / SSL
+Security=STARTTLS
+User=backup@example.com
+Password=plain:yourpassword
+From=SmbNinja <backup@example.com>
+To=admin@example.com; it@example.com
+; Always / Error (only when there are errors)
+SendOn=Always
+
+[Job:Accounting NAS]
+Enabled=1
+; Source format in the window (UNC / Split)
+PathStyle=UNC
+; Source as a single UNC path
+UNC=\\192.168.1.10\share\accounting\2026
+; Or, instead of UNC=, these three lines (empty RemotePath = root of the share)
+; Server=192.168.1.10
+; Share=share
+; RemotePath=accounting\2026
+Port=445
+; Number of generations to keep (0 = no generation backups)
+Generations=5
+User=backup
+; For a domain user: User=DOMAIN\user
+Password=plain:yourpassword
+; A path starting with .\ is relative to the folder of SmbNinja.exe (e.g. LocalPath=.\backup\accounting)
+LocalPath=D:\Backup\Accounting
+; Move items deleted on the NAS to _deleted\<date-time>\ (0 = do nothing)
+MoveDeleted=1
+DeletedFolder=_deleted
+; Days to keep moved items (0 = forever)
+DeletedKeepDays=0
+; Background service: interval in minutes and daily run times
+IntervalMinutes=60
+RunAt=
+RequireEncryption=0
+Exclude=Thumbs.db;desktop.ini;.DS_Store;~$*;*.tmp
+; Only for old NAS devices with problems: highest dialect (2.0.2 / 2.1 / 3.0 / 3.0.2 / 3.1.1)
+; MaxDialect=2.1
+; Response timeout in seconds
+; Timeout=60
+
+[Job:TeraStation]
+Enabled=0
+UNC=\\192.168.1.20\share
+User=admin
+Password=plain:yourpassword
+LocalPath=E:\Backup\TeraStation
+MoveDeleted=1
+DeletedFolder=_deleted
+DeletedKeepDays=90
+IntervalMinutes=0
+RunAt=02:00
